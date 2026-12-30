@@ -210,5 +210,6 @@ if (counterEl) {
     const expanded = grid.classList.toggle('is-expanded');
     moreBtn.setAttribute('aria-expanded', String(expanded));
     moreBtn.textContent = expanded ? 'Show less' : 'Show more';
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
   });
 })();
