@@ -201,3 +201,14 @@ if (counterEl) {
 
   if (window.WebGLRenderingContext) { init(); }
 })();
+
+(function () {
+  const moreBtn = document.getElementById('storiesMoreBtn');
+  const grid = document.querySelector('#stories .story-photo.grid6');
+  if (!moreBtn || !grid) return;
+  moreBtn.addEventListener('click', () => {
+    const expanded = grid.classList.toggle('is-expanded');
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+    moreBtn.textContent = expanded ? 'Show less' : 'Show more';
+  });
+})();
